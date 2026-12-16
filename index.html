@@ -34,6 +34,11 @@ body{
   background:linear-gradient(90deg,var(--accent),var(--accent-2));
   -webkit-background-clip:text; background-clip:text; color:transparent;
 }
+.authors{margin:0 0 6px; font-size:1.02rem; line-height:1.6}
+.authors a{color:var(--text); text-decoration:none}
+.authors sup{color:var(--accent); font-weight:600}
+.affiliations{color:var(--muted); margin:0 0 18px; font-size:.92rem}
+.affiliations sup{color:var(--accent); font-weight:600}
 .subtitle{color:var(--muted); margin:0 0 18px; max-width:760px}
 .toc{display:flex; flex-wrap:wrap; gap:8px}
 .toc a{
@@ -113,8 +118,17 @@ section h2{
 <body>
 <header class="site-header">
 <div class="wrap">
-<p class="eyebrow">CVPR 2027 Submission &middot; Anonymous Review Copy</p>
+<p class="eyebrow">CVPR 2027 Submission</p>
 <h1>OctoPhys: Orthogonal Disentanglement of Concurrent Events for Physically Plausible Video Generation</h1>
+<p class="authors">
+Tahira Kazimi<sup>1</sup>&ensp;
+Connor Dunlop<sup>1</sup>&ensp;
+Shubhankar Borse<sup>2</sup>&ensp;
+Munawar Hayat<sup>2</sup>&ensp;
+Fatih Porikli<sup>2</sup>&ensp;
+Pinar Yanardag<sup>1</sup>
+</p>
+<p class="affiliations"><sup>1</sup>Virginia Tech&emsp;<sup>2</sup>Qualcomm AI Research</p>
 <p class="subtitle">Supplementary Material</p>
 <nav class="toc"><a href="#teaser">Teaser</a><a href="#comparisons">Qualitative Comparisons</a><a href="#ablation">Ablation</a><a href="#results">Supplementary Results</a></nav>
 </div>
