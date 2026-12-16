@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OctoPhys — Supplementary Material</title>
+<style>
+
+:root{
+  --bg:#0f1115; --panel:#171a21; --panel-2:#1d2129; --border:#2a2f3a;
+  --text:#e8eaed; --muted:#9aa3b2; --accent:#6ea8fe; --accent-2:#8b5cf6;
+  --radius:12px; --maxw:1200px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; background:var(--bg); color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  line-height:1.5;
+}
+.wrap{max-width:var(--maxw); margin:0 auto; padding:0 24px}
+
+.site-header{
+  background:linear-gradient(180deg,#12151c, #0f1115);
+  border-bottom:1px solid var(--border);
+  padding:40px 0 20px;
+}
+.eyebrow{
+  text-transform:uppercase; letter-spacing:.12em; font-size:.72rem;
+  color:var(--muted); margin:0 0 10px;
+}
+.site-header h1{
+  margin:0 0 10px; font-size:2rem; line-height:1.2; font-weight:700;
+  background:linear-gradient(90deg,var(--accent),var(--accent-2));
+  -webkit-background-clip:text; background-clip:text; color:transparent;
+}
+.subtitle{color:var(--muted); margin:0 0 18px; max-width:760px}
+.toc{display:flex; flex-wrap:wrap; gap:8px}
+.toc a{
+  text-decoration:none; color:var(--text); font-size:.85rem;
+  background:var(--panel); border:1px solid var(--border);
+  padding:6px 12px; border-radius:999px; transition:.15s;
+}
+.toc a:hover{border-color:var(--accent); color:var(--accent)}
+
+main{padding:36px 0 60px}
+section{margin:0 0 56px; scroll-margin-top:20px}
+section h2{
+  font-size:1.4rem; margin:0 0 6px; padding-bottom:8px;
+  border-bottom:1px solid var(--border);
+}
+.section-note{color:var(--muted); margin:0 0 20px; font-size:.95rem}
+
+.grid{display:grid; gap:20px}
+.cols-2{grid-template-columns:repeat(2,1fr)}
+.cols-3{grid-template-columns:repeat(3,1fr)}
+.comparisons{display:flex; flex-direction:column; gap:20px}
+
+.cell{
+  background:var(--panel); border:1px solid var(--border);
+  border-radius:var(--radius); padding:14px;
+}
+.prompt{
+  margin:0 0 12px; font-size:.92rem; color:var(--text);
+  background:var(--panel-2); border:1px solid var(--border);
+  border-left:3px solid var(--accent);
+  padding:8px 12px; border-radius:8px;
+}
+.pair{display:grid; grid-template-columns:1fr 1fr; gap:10px}
+.row{display:grid; grid-template-columns:repeat(3,1fr); gap:10px}
+.row.single{grid-template-columns:minmax(0,420px)}
+.methods-row{display:grid; grid-template-columns:repeat(4,1fr); gap:10px}
+
+.media{margin:0; display:flex; flex-direction:column; gap:6px}
+.media figcaption{
+  font-size:.8rem; color:var(--muted); text-align:center;
+  font-weight:600; letter-spacing:.02em;
+}
+.media video{
+  width:100%; aspect-ratio:832/480; object-fit:contain;
+  background:#000; border-radius:8px; display:block; border:1px solid var(--border);
+}
+
+.hidden-cell{display:none}
+.load-more-wrap{margin-top:22px; text-align:center}
+#load-more{
+  cursor:pointer; font-size:.95rem; font-weight:600; color:#fff;
+  background:linear-gradient(90deg,var(--accent),var(--accent-2));
+  border:none; padding:11px 22px; border-radius:999px; transition:.15s;
+}
+#load-more:hover{filter:brightness(1.08)}
+#load-more:disabled{opacity:.5; cursor:default; filter:none}
+#load-count{color:var(--muted); font-size:.85rem; margin-left:12px}
+
+.site-footer{border-top:1px solid var(--border); padding:22px 0; color:var(--muted); font-size:.82rem}
+
+@media (max-width:980px){
+  .cols-3{grid-template-columns:1fr}
+  .methods-row{grid-template-columns:repeat(2,1fr)}
+  .row{grid-template-columns:1fr}
+}
+@media (max-width:720px){
+  .cols-2{grid-template-columns:1fr}
+  .site-header h1{font-size:1.6rem}
+}
+@media (max-width:480px){
+  .pair{grid-template-columns:1fr}
+  .methods-row{grid-template-columns:1fr}
+}
+
+</style>
+</head>
+<body>
+<header class="site-header">
+<div class="wrap">
+<p class="eyebrow">CVPR 2027 Submission &middot; Anonymous Review Copy</p>
+<h1>OctoPhys: Orthogonal Disentanglement of Concurrent Events for Physically Plausible Video Generation</h1>
+<p class="subtitle">Supplementary Material</p>
+<nav class="toc"><a href="#teaser">Teaser</a><a href="#comparisons">Qualitative Comparisons</a><a href="#ablation">Ablation</a><a href="#results">Supplementary Results</a></nav>
+</div>
+</header>
+<main class="wrap">
+<section id="teaser">
+<h2>Teaser</h2>
+<div class="grid cols-3">
+<div class="cell">
+<p class="prompt">A balloon floats upward while a feather drifts slowly down on the far side of the room while a candle burns on the table.</p>
+<div class="pair">
+<figure class="media"><figcaption>Base</figcaption><video class="lazy" muted loop playsinline preload="none" data-src="videos/teaser/base/prompt_23_seed_478163328.mp4"></video></figure>
+<figure class="media"><figcaption>Ours</figcaption><video class="lazy" muted loop playsinline preload="none" data-src="videos/teaser/ours/prompt_23_seed_478163328.mp4"></video></figure>
+</div>
+</div>
+<div class="cell">
+<p class="prompt">Steam rises from a mug of coffee while a pat of butter slowly melts on a warm plate beside it.</p>
+<div class="pair">
+<figure class="media"><figcaption>Base</figcaption><video class="lazy" muted loop playsinline preload="none" data-src="videos/teaser/base/prompt_24_seed_107420370.mp4"></video></figure>
+<figure class="media"><figcaption>Ours</figcaption><video class="lazy" muted loop playsinline preload="none" data-src="videos/teaser/ours/prompt_24_seed_107420370.mp4"></video></figure>
+</div>
+</div>
+<div class="cell">
+<p class="prompt">One small blue ball rolls down a short wooden ramp from top to bottom while water pours in a steady stream from a pitcher into a clear bowl.</p>
+<div class="pair">
+<figure class="media"><figcaption>Base</figcaption><video class="lazy" muted loop playsinline preload="none" data-src="videos/teaser/base/prompt_31_seed_624567891.mp4"></video></figure>
+<figure class="media"><figcaption>Ours</figcaption><video class="lazy" muted loop playsinline preload="none" data-src="videos/teaser/ours/prompt_31_seed_624567891.mp4"></video></figure>
+</div>
+</div>
+</div>
+</section>
+<section id="comparisons">
+<h2>Qualitative Comparisons</h2>
+<div class="comparisons">
+<div class="cell">
+<p class="prompt">A glove catching a fast-moving baseball.</p>
+<div class="methods-row">
+<figure class="media"><figcaption>Base</figcaption><video class="lazy" muted loop playsinline preload="none" data-src="videos/qualitative_comparisons/base/prompt_06_seed_3003.mp4"></video></figure>
+<figure class="media"><figcaption>PnP</figcaption><video class="lazy" muted loop playsinline preload="none" data-src="videos/qualitative_comparisons/PnP/prompt_06_seed_3003.mp4"></video></figure>
+<figure class="media"><figcaption>PhyGDPO</figcaption><video class="lazy" muted loop playsinline preload="none" data-src="videos/qualitative_comparisons/PhyGDPO/prompt_06_seed_3003.mp4"></video></figure>
+<figure class="media"><figcaption>Ours</figcaption><video class="lazy" muted loop playsinline preload="none" data-src="videos/qualitative_comparisons/ours/prompt_06_seed_3003.mp4"></video></figure>
+</div>
+</div>
+<div class="cell">
+<p class="prompt">A skateboard performs jumps while splashing through a large puddle on a street.</p>
+<div class="methods-row">
+<figure class="media"><figcaption>Base</figcaption><video class="lazy" muted loop playsinline preload="none" data-src="videos/qualitative_comparisons/base/prompt_08_seed_123.mp4"></video></figure>
+<figure class="media"><figcaption>PnP</figcaption><video class="lazy" muted loop playsinline preload="none" data-src="videos/qualitative_comparisons/PnP/prompt_08_seed_123.mp4"></video></figure>
+<figure class="media"><figcaption>PhyGDPO</figcaption><video class="lazy" muted loop playsinline preload="none" data-src="videos/qualitative_comparisons/PhyGDPO/prompt_08_seed_123.mp4"></video></figure>
+<figure class="media"><figcaption>Ours</figcaption><video class="lazy" muted loop playsinline preload="none" data-src="videos/qualitative_comparisons/ours/prompt_08_seed_123.mp4"></video></figure>
+</div>
+</div>
+<div class="cell">
+<p class="prompt">A candle flame flickers on a table while water drips steadily from a faucet into a sink across the room.</p>
+<div class="methods-row">
+<figure class="media"><figcaption>Base</figcaption><video class="lazy" muted loop playsinline preload="none" data-src="videos/qualitative_comparisons/base/prompt_22_seed_107420370.mp4"></video></figure>
+<figure class="media"><figcaption>PnP</figcaption><video class="lazy" muted loop playsinline preload="none" data-src="videos/qualitative_comparisons/PnP/prompt_22_seed_107420370.mp4"></video></figure>
+<figure class="media"><figcaption>PhyGDPO</figcaption><video class="lazy" muted loop playsinline preload="none" data-src="videos/qualitative_comparisons/PhyGDPO/prompt_22_seed_107420370.mp4"></video></figure>
+<figure class="media"><figcaption>Ours</figcaption><video class="lazy" muted loop playsinline preload="none" data-src="videos/qualitative_comparisons/ours/prompt_22_seed_107420370.mp4"></video></figure>
+</div>
+</div>
+<div class="cell">
+<p class="prompt">In an outdoor backyard, a small red ball rolls down a tilted wooden ramp, accelerating naturally. In the center, dry autumn leaves fall from a tree branch. On the right, a colorful pinwheel spins steadily in a gentle breeze.</p>
+<div class="methods-row">
+<figure class="media"><figcaption>Base</figcaption><video class="lazy" muted loop playsinline preload="none" data-src="videos/qualitative_comparisons/base/prompt_25_seed_3717238927.mp4"></video></figure>
+<figure class="media"><figcaption>PnP</figcaption><video class="lazy" muted loop playsinline preload="none" data-src="videos/qualitative_comparisons/PnP/prompt_25_seed_3717238927.mp4"></video></figure>
+<figure class="media"><figcaption>PhyGDPO</figcaption><video class="lazy" muted loop playsinline preload="none" data-src="videos/qualitative_comparisons/PhyGDPO/prompt_25_seed_3717238927.mp4"></video></figure>
+<figure class="media"><figcaption>Ours</figcaption><video class="lazy" muted loop playsinline preload="none" data-src="videos/qualitative_comparisons/ours/prompt_25_seed_3717238927.mp4"></video></figure>
+</div>
+</div>
+<div class="cell">
+<p class="prompt">A balloon floats upward while a feather drifts slowly down on the far side of the room.</p>
+<div class="methods-row">
+<figure class="media"><figcaption>Base</figcaption><video class="lazy" muted loop playsinline preload="none" data-src="videos/qualitative_comparisons/base/prompt_26_seed_3850240721.mp4"></video></figure>
+<figure class="media"><figcaption>PnP</figcaption><video class="lazy" muted loop playsinline preload="none" data-src="videos/qualitative_comparisons/PnP/prompt_26_seed_3850240721.mp4"></video></figure>
+<figure class="media"><figcaption>PhyGDPO</figcaption><video class="lazy" muted loop playsinline preload="none" data-src="videos/qualitative_comparisons/PhyGDPO/prompt_26_seed_3850240721.mp4"></video></figure>
+<figure class="media"><figcaption>Ours</figcaption><video class="lazy" muted loop playsinline preload="none" data-src="videos/qualitative_comparisons/ours/prompt_26_seed_3850240721.mp4"></video></figure>
+</div>
+</div>
+<div class="cell">
+<p class="prompt">In an indoor laboratory, a red balloon suspended by a string gently floats up. Beside it, smoke continuously rises from a burning incense stick. On the right, water steadily pours from a pitcher into a transparent bowl.</p>
+<div class="methods-row">
+<figure class="media"><figcaption>Base</figcaption><video class="lazy" muted loop playsinline preload="none" data-src="videos/qualitative_comparisons/base/prompt_28_seed_2698168210.mp4"></video></figure>
+<figure class="media"><figcaption>PnP</figcaption><video class="lazy" muted loop playsinline preload="none" data-src="videos/qualitative_comparisons/PnP/prompt_28_seed_2698168210.mp4"></video></figure>
+<figure class="media"><figcaption>PhyGDPO</figcaption><video class="lazy" muted loop playsinline preload="none" data-src="videos/qualitative_comparisons/PhyGDPO/prompt_28_seed_2698168210.mp4"></video></figure>
+<figure class="media"><figcaption>Ours</figcaption><video class="lazy" muted loop playsinline preload="none" data-src="videos/qualitative_comparisons/ours/prompt_28_seed_2698168210.mp4"></video></figure>
+</div>
+</div>
+</div>
+</section>
+<section id="ablation">
+<h2>Ablation</h2>
+<p class="section-note">A leaf falls while rain hits a puddle below.</p>
+<div class="cell">
+<div class="row">
+<figure class="media"><figcaption>Plain LoRA</figcaption><video class="lazy" muted loop playsinline preload="none" data-src="videos/ablation/prompt_05_seed_3812345670_plain_lora.mp4"></video></figure>
+<figure class="media"><figcaption>Local Alignment</figcaption><video class="lazy" muted loop playsinline preload="none" data-src="videos/ablation/prompt_05_seed_3812345670_loca_align.mp4"></video></figure>
+<figure class="media"><figcaption>Global Alignment</figcaption><video class="lazy" muted loop playsinline preload="none" data-src="videos/ablation/prompt_05_seed_3812345670_global_align.mp4"></video></figure>
+</div>
+</div>
+<div class="cell">
+<p class="prompt">In a backyard garden in daylight, a small blue ball rolls down a short wooden ramp from top to bottom. Dry autumn leaves fall across the scene, fluttering and rotating as they descend through the air.</p>
+<div class="row single">
+<figure class="media"><figcaption>Ours (full model)</figcaption><video class="lazy" muted loop playsinline preload="none" data-src="videos/ablation/prompt_30_seed_3812345670_ours.mp4"></video></figure>
+</div>
+</div>
+</section>
+<section id="results">
+<h2>Supplementary Results</h2>
+<div id="qual-list" class="grid cols-2">
+<div class="cell qual-cell" data-pos="0">
+<p class="prompt">A balloon floats upward while steam rises from a pot on the stove below it.</p>
+<div class="pair">
+<figure class="media"><figcaption>Base</figcaption><video class="lazy" muted loop playsinline preload="none" data-src="videos/supplemetary_results/base/prompt_00_seed_2002.mp4"></video></figure>
+<figure class="media"><figcaption>Ours</figcaption><video class="lazy" muted loop playsinline preload="none" data-src="videos/supplemetary_results/ours/prompt_00_seed_2002.mp4"></video></figure>
+</div>
+</div>
+<div class="cell qual-cell" data-pos="1">
+<p class="prompt">A sponge is squeezed over a bowl of water while bubbles rise in a fish tank beside it.</p>
+<div class="pair">
+<figure class="media"><figcaption>Base</figcaption><video class="lazy" muted loop playsinline preload="none" data-src="videos/supplemetary_results/base/prompt_02_seed_456.mp4"></video></figure>
+<figure class="media"><figcaption>Ours</figcaption><video class="lazy" muted loop playsinline preload="none" data-src="videos/supplemetary_results/ours/prompt_02_seed_456.mp4"></video></figure>
+</div>
+</div>
+<div class="cell qual-cell hidden-cell" data-pos="2">
+<p class="prompt">A leaf falls while rain hits a puddle below.</p>
+<div class="pair">
+<figure class="media"><figcaption>Base</figcaption><video class="lazy" muted loop playsinline preload="none" data-src="videos/supplemetary_results/base/prompt_05_seed_1431782499.mp4"></video></figure>
+<figure class="media"><figcaption>Ours</figcaption><video class="lazy" muted loop playsinline preload="none" data-src="videos/supplemetary_results/ours/prompt_05_seed_1431782499.mp4"></video></figure>
+</div>
+</div>
+<div class="cell qual-cell hidden-cell" data-pos="3">
+<p class="prompt">A glass bottle rolls off a pier, falls into the water, bobs back up, and floats.</p>
+<div class="pair">
+<figure class="media"><figcaption>Base</figcaption><video class="lazy" muted loop playsinline preload="none" data-src="videos/supplemetary_results/base/prompt_17_seed_3141.mp4"></video></figure>
+<figure class="media"><figcaption>Ours</figcaption><video class="lazy" muted loop playsinline preload="none" data-src="videos/supplemetary_results/ours/prompt_17_seed_3141.mp4"></video></figure>
+</div>
+</div>
+<div class="cell qual-cell hidden-cell" data-pos="4">
+<p class="prompt">A sunlit room with a large window and an inclined wooden track. A lightweight white curtain billows prominently back and forth in a steady breeze, its fabric visibly bending and forming large moving folds. In front of the curtain, a single shiny metal ball rolls down the inclined wooden track, accelerating under gravity from the top to the bottom. Only one ball is present throughout the scene. The curtain continues billowing as the ball rolls, with their motions partially overlapping in the frame.</p>
+<div class="pair">
+<figure class="media"><figcaption>Base</figcaption><video class="lazy" muted loop playsinline preload="none" data-src="videos/supplemetary_results/base/prompt_29_seed_750000017.mp4"></video></figure>
+<figure class="media"><figcaption>Ours</figcaption><video class="lazy" muted loop playsinline preload="none" data-src="videos/supplemetary_results/ours/prompt_29_seed_750000017.mp4"></video></figure>
+</div>
+</div>
+</div>
+<div class="load-more-wrap"><button id="load-more" type="button">Load more results</button> <span id="load-count"></span></div>
+</section>
+</main>
+<footer class="site-footer"><div class="wrap">Anonymous supplementary material. Do not distribute.</div></footer>
+<script>
+
+// Lazy-load + play only visible videos.
+(function(){
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      var v = e.target;
+      if(e.isIntersecting){
+        if(!v.src && v.dataset.src){ v.src = v.dataset.src; }
+        var p = v.play(); if(p && p.catch){ p.catch(function(){}); }
+      } else {
+        if(!v.paused){ v.pause(); }
+      }
+    });
+  }, {rootMargin: "200px 0px", threshold: 0.1});
+
+  function observe(scope){
+    (scope || document).querySelectorAll("video.lazy").forEach(function(v){
+      if(!v.dataset.observed){ v.dataset.observed = "1"; io.observe(v); }
+    });
+  }
+  observe(document);
+
+  // Load-more for the supplementary qualitatives section.
+  var BATCH = 2;
+  var btn = document.getElementById("load-more");
+  var countEl = document.getElementById("load-count");
+  var cells = Array.prototype.slice.call(document.querySelectorAll("#qual-list .qual-cell"));
+  var shown = cells.filter(function(c){ return !c.classList.contains("hidden-cell"); }).length;
+
+  function update(){
+    if(countEl){ countEl.textContent = Math.min(shown, cells.length) + " / " + cells.length + " shown"; }
+    if(btn && shown >= cells.length){
+      btn.disabled = true; btn.textContent = "All results shown";
+    }
+  }
+  if(btn){
+    if(cells.length <= shown){ btn.style.display = "none"; }
+    btn.addEventListener("click", function(){
+      var next = cells.slice(shown, shown + BATCH);
+      next.forEach(function(c){ c.classList.remove("hidden-cell"); });
+      shown += next.length;
+      observe(document.getElementById("qual-list"));
+      update();
+    });
+  }
+  update();
+})();
+
+</script>
+</body>
+</html>
