@@ -267,6 +267,8 @@
   /* ---------- VIDEO ---------- */
   .vcard{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:var(--shadow-sm)}
   .vcard + .vcard{margin-top:20px}
+  .teaser-video-card{padding:10px;max-width:980px;margin:0 auto}
+  .teaser-video-card video{width:100%;height:auto;aspect-ratio:16/9;display:block;border-radius:11px;background:#0f1720}
   .vprompt{
     font-size:.96rem;color:var(--ink);background:var(--accent-softer);
     border-left:3px solid var(--accent);padding:11px 15px;border-radius:0 8px 8px 0;margin-bottom:14px;
@@ -422,38 +424,12 @@
   </div>
 </header>
 
-<!-- TEASER -->
-<section id="teaser" style="border-top:none;padding-top:34px">
+<!-- TEASER VIDEO -->
+<section id="teaser" style="border-top:none;padding-top:30px">
   <div class="wrap">
-    <div style="text-align:center;margin-bottom:32px">
-      <span class="eyebrow">Base model vs. OctoPhys</span>
-      <h2 class="section-title">Same prompt, side by side.</h2>
-      <p class="section-lead" style="margin:0 auto">The base model (left) entangles or drops concurrent events. OctoPhys (right) keeps each physical process distinct. Videos loop automatically.</p>
-    </div>
-
-    <div class="vcard">
-      <p class="vprompt"><span class="tag">Prompt</span><span class="q">&ldquo;One small blue ball rolls down a short wooden ramp from top to bottom while water pours in a steady stream from a pitcher into a clear bowl.&rdquo;</span></p>
-      <div class="vpair">
-        <figure class="vmedia base"><figcaption>Base &mdash; Wan 2.2</figcaption><video class="lazy" muted loop playsinline preload="none" data-src="videos/teaser/base/prompt_31_seed_624567891.mp4"></video></figure>
-        <figure class="vmedia ours"><figcaption>OctoPhys (Ours)</figcaption><video class="lazy" muted loop playsinline preload="none" data-src="videos/teaser/ours/prompt_31_seed_624567891.mp4"></video></figure>
-      </div>
-    </div>
-
-    <div class="vcard">
-      <p class="vprompt"><span class="tag">Prompt</span><span class="q">&ldquo;A balloon floats upward while a feather drifts slowly down on the far side of the room while a candle burns on the table.&rdquo;</span></p>
-      <div class="vpair">
-        <figure class="vmedia base"><figcaption>Base &mdash; Wan 2.2</figcaption><video class="lazy" muted loop playsinline preload="none" data-src="videos/teaser/base/prompt_23_seed_478163328.mp4"></video></figure>
-        <figure class="vmedia ours"><figcaption>OctoPhys (Ours)</figcaption><video class="lazy" muted loop playsinline preload="none" data-src="videos/teaser/ours/prompt_23_seed_478163328.mp4"></video></figure>
-      </div>
-    </div>
-
-    <div class="vcard">
-      <p class="vprompt"><span class="tag">Prompt</span><span class="q">&ldquo;Steam rises from a mug of coffee while a pat of butter slowly melts on a warm plate beside it.&rdquo;</span></p>
-      <div class="vpair">
-        <figure class="vmedia base"><figcaption>Base &mdash; Wan 2.2</figcaption><video class="lazy" muted loop playsinline preload="none" data-src="videos/teaser/base/prompt_24_seed_107420370.mp4"></video></figure>
-        <figure class="vmedia ours"><figcaption>OctoPhys (Ours)</figcaption><video class="lazy" muted loop playsinline preload="none" data-src="videos/teaser/ours/prompt_24_seed_107420370.mp4"></video></figure>
-      </div>
-    </div>
+    <figure class="fig-card teaser-video-card">
+      <video src="videos/teaser/octophys_teaser.mp4" autoplay muted loop playsinline preload="metadata"></video>
+    </figure>
   </div>
 </section>
 
@@ -661,6 +637,41 @@
         <div class="ours">
           <div class="deg">83&deg;<small>OctoPhys</small></div>
         </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TEASER RESULTS -->
+<section id="teaser-results">
+  <div class="wrap">
+    <div style="text-align:center;margin-bottom:32px">
+      <span class="eyebrow">Base model vs. OctoPhys</span>
+      <h2 class="section-title">Same prompt, side by side.</h2>
+      <p class="section-lead" style="margin:0 auto">The base model (left) entangles or drops concurrent events. OctoPhys (right) keeps each physical process distinct. Videos loop automatically.</p>
+    </div>
+
+    <div class="vcard">
+      <p class="vprompt"><span class="tag">Prompt</span><span class="q">&ldquo;One small blue ball rolls down a short wooden ramp from top to bottom while water pours in a steady stream from a pitcher into a clear bowl.&rdquo;</span></p>
+      <div class="vpair">
+        <figure class="vmedia base"><figcaption>Base &mdash; Wan 2.2</figcaption><video class="lazy" muted loop playsinline preload="none" data-src="videos/teaser/base/prompt_31_seed_624567891.mp4"></video></figure>
+        <figure class="vmedia ours"><figcaption>OctoPhys (Ours)</figcaption><video class="lazy" muted loop playsinline preload="none" data-src="videos/teaser/ours/prompt_31_seed_624567891.mp4"></video></figure>
+      </div>
+    </div>
+
+    <div class="vcard">
+      <p class="vprompt"><span class="tag">Prompt</span><span class="q">&ldquo;A balloon floats upward while a feather drifts slowly down on the far side of the room while a candle burns on the table.&rdquo;</span></p>
+      <div class="vpair">
+        <figure class="vmedia base"><figcaption>Base &mdash; Wan 2.2</figcaption><video class="lazy" muted loop playsinline preload="none" data-src="videos/teaser/base/prompt_23_seed_478163328.mp4"></video></figure>
+        <figure class="vmedia ours"><figcaption>OctoPhys (Ours)</figcaption><video class="lazy" muted loop playsinline preload="none" data-src="videos/teaser/ours/prompt_23_seed_478163328.mp4"></video></figure>
+      </div>
+    </div>
+
+    <div class="vcard">
+      <p class="vprompt"><span class="tag">Prompt</span><span class="q">&ldquo;Steam rises from a mug of coffee while a pat of butter slowly melts on a warm plate beside it.&rdquo;</span></p>
+      <div class="vpair">
+        <figure class="vmedia base"><figcaption>Base &mdash; Wan 2.2</figcaption><video class="lazy" muted loop playsinline preload="none" data-src="videos/teaser/base/prompt_24_seed_107420370.mp4"></video></figure>
+        <figure class="vmedia ours"><figcaption>OctoPhys (Ours)</figcaption><video class="lazy" muted loop playsinline preload="none" data-src="videos/teaser/ours/prompt_24_seed_107420370.mp4"></video></figure>
       </div>
     </div>
   </div>
